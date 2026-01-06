@@ -8,12 +8,22 @@
  */
 var activeCounters = {};
 
-function checkCounterExists(counterName) {
-    return counterName in activeCounters;
+export function stringifyCounters() {
+    return JSON.stringify(activeCounters);
+}
+
+export function loadCountersFromJSON(jsonString) {
+    if (!jsonString) return;
+    activeCounters = JSON.parse(jsonString);
 }
 
 function parseCounterName(counterName) {
     return counterName.trim().toLowerCase();
+}
+
+function checkCounterExists(counterName) {
+    counterName = parseCounterName(counterName);
+    return counterName in activeCounters;
 }
 
 export function addCounter(counterName, counterDate = new Date()) {
@@ -27,13 +37,10 @@ export function addCounter(counterName, counterDate = new Date()) {
         value: 0,
     }
 
-    console.log(`Added counter ${counterName}:`, activeCounters[counterName]);
-    console.log("All counters:", activeCounters);
-
     return checkCounterExists(counterName);
 }
 
-function removeCounter(counterName) {
+export function removeCounter(counterName) {
     if (!checkCounterExists(counterName)) {
         return false;
     }
@@ -52,7 +59,7 @@ export function getCounterDate(counterName) {
     return activeCounters[counterName].date;
 }
 
-function setCounterDate(counterName, counterDate) {
+export function setCounterDate(counterName, counterDate = new Date()) {
     if (!checkCounterExists(counterName)) {
         return false;
     }
@@ -62,7 +69,7 @@ function setCounterDate(counterName, counterDate) {
     return true;
 }
 
-function getCounterValue(counterName) {
+export function getCounterValue(counterName) {
     if (!checkCounterExists(counterName)) {
         return false;
     }
@@ -71,7 +78,7 @@ function getCounterValue(counterName) {
     return activeCounters[counterName].value;
 }
 
-export function setCounterValue(counterName, newValue = 1) {
+export function setCounterValue(counterName, newValue) {
     if (!checkCounterExists(counterName)) {
         return false;
     }

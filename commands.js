@@ -1,16 +1,5 @@
 import 'dotenv/config';
-import { type } from 'node:os';
 import { InstallGlobalCommands } from './utils.js';
-import { MessageComponentTypes } from 'discord-interactions';
-import { describe } from 'node:test';
-
-const TEST_COMMAND = {
-  name: 'test',
-  description: 'Basic command',
-  type: 1,
-  integration_types: [0, 1],
-  contexts: [0, 1, 2],
-};
 
 
 const GET_COUNTER = {
@@ -59,13 +48,31 @@ const INC_COUNTER = {
       required: true,
     },
     {
-      name: 'amount',
-      description: 'Amount to increment the counter by, default 1',
+      name: 'days',
+      description: 'Number of days to increment by (default 1)',
       type: 4,
-    } 
+    }
   ]
 }
 
-const ALL_COMMANDS = [TEST_COMMAND, GET_COUNTER, SET_COUNTER];
+const REMOVE_COUNTER = {
+  name: 'remove_counter',
+  description: 'Remove a counter',
+  type: 1,
+  options: [
+    {
+      name: 'name',
+      description: 'Name of the counter',
+      type: 3,
+      required: true,
+    }
+  ]
+}
+
+const ALL_COMMANDS = [
+  GET_COUNTER,
+  SET_COUNTER,
+  INC_COUNTER,
+  REMOVE_COUNTER];
 
 InstallGlobalCommands(process.env.APP_ID, ALL_COMMANDS);
